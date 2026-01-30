@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Likith | Microservices Portfolio</title>
+</head>
+<body>
+
+<h1>Likith – DevOps Portfolio</h1>
+
+<h2>Experience</h2>
+<pre id="experience"></pre>
+
+<h2>Projects</h2>
+<pre id="projects"></pre>
+
+<h2>Skills</h2>
+<pre id="skills"></pre>
+
+<script>
+fetch("/api/experience")
+  .then(res => res.json())
+  .then(data => document.getElementById("experience").textContent =
+    JSON.stringify(data, null, 2));
+
+fetch("/api/projects")
+  .then(res => res.json())
+  .then(data => document.getElementById("projects").textContent =
+    JSON.stringify(data, null, 2));
+
+fetch("/api/skills")
+  .then(res => res.json())
+  .then(data => document.getElementById("skills").textContent =
+    JSON.stringify(data, null, 2));
+</script>
+
+</body>
+</html>
+
